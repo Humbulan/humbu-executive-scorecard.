@@ -1,0 +1,7 @@
+backups/
+server.log
+server.pid
+*.log
+.DS_Store
+__pycache__/
+*.pyc

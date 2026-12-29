@@ -1,0 +1,1167 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5-Year Review Scorecard (2026 – 2031) | Humbu Wandeme Trading Enterprise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#06090f',
+              900: '#0b101b',
+              850: '#101726',
+              800: '#162033',
+              700: '#1f2d47',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and subtle tactical grid background */
+    body {
+      background-color: #06090f;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.06), transparent 35%),
+        linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2d47;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Smooth accordion transition */
+    .notes-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .notes-drawer.open {
+      grid-template-rows: 1fr;
+    }
+    .notes-drawer-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Toast / Status Banner (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Custom Modal for Confirmations & Adding Milestones -->
+  <div id="modal-backdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="modal-card" class="bg-obsidian-900 border border-slate-700/80 rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+      <h3 id="modal-title" class="text-lg font-semibold text-white mb-2">Confirm Action</h3>
+      <p id="modal-description" class="text-sm text-slate-400 mb-5 leading-relaxed"></p>
+      <div id="modal-form-fields" class="hidden space-y-4 mb-5">
+        <div>
+          <label for="new-milestone-title" class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">Milestone Title</label>
+          <input id="new-milestone-title" type="text" placeholder="e.g., ISO 27001 Lead Auditor Certification" class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+        </div>
+        <div>
+          <label for="new-milestone-desc" class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5">Benchmark Criteria</label>
+          <textarea id="new-milestone-desc" rows="3" placeholder="Define the concrete evidence required to mark this complete..." class="w-full bg-obsidian-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3">
+        <button id="modal-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 bg-obsidian-800 hover:bg-slate-700/70 border border-slate-700 transition">Cancel</button>
+        <button id="modal-confirm-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition shadow-lg shadow-emerald-500/20">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 flex-1 flex flex-col gap-6 sm:gap-8">
+
+    <!-- Executive Header Card -->
+    <header class="bg-obsidian-900/90 backdrop-blur-md border border-slate-800/90 rounded-2xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+      <!-- Subtle top accent bar -->
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-500"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            SOVEREIGN EXECUTION LEDGER • HUMBULANI MUDAU
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+            5-Year Review Scorecard <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">(2026 – 2031)</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-400 font-medium">
+            Humbu Wandeme Trading Enterprise (Pty) Ltd &bull; Executive Milestone Tracker
+          </p>
+        </div>
+
+        <!-- Horizon Countdown Pill -->
+        <div class="bg-obsidian-950/90 border border-slate-800 rounded-xl p-4 sm:min-w-[270px] flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>HORIZON TARGET</span>
+            <span class="text-cyan-400 font-semibold">16 NOV 2031</span>
+          </div>
+          <div id="countdown-display" class="text-lg sm:text-xl font-mono font-semibold text-white tracking-tight">
+            Calculating...
+          </div>
+          <div class="w-full bg-obsidian-800 rounded-full h-1.5 overflow-hidden">
+            <div id="time-elapsed-bar" class="bg-gradient-to-r from-cyan-500 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-[11px] font-mono text-slate-500">
+            <span>Nov 2026</span>
+            <span id="time-elapsed-label">0% Elapsed</span>
+            <span>Nov 2031</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Completion Progress Section -->
+      <div class="mt-6 pt-6 border-t border-slate-800/80">
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-2.5">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-slate-400 block">Overall Trajectory Completion</span>
+            <div class="flex items-baseline gap-2.5 mt-0.5">
+              <span id="overall-percentage" class="text-2xl sm:text-3xl font-bold font-mono text-emerald-400">0%</span>
+              <span id="overall-count" class="text-sm font-mono text-slate-400">(0 / 9 Completed)</span>
+            </div>
+          </div>
+          <div id="sync-status" class="text-xs font-mono text-slate-500 flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            Saved locally in browser
+          </div>
+        </div>
+
+        <div class="w-full bg-obsidian-950 border border-slate-800 rounded-full h-3.5 p-0.5 overflow-hidden">
+          <div id="overall-progress-bar" class="bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Data Persistence & Utility Toolbar -->
+      <div class="mt-5 pt-4 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="export-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-obsidian-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700/80 transition">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Export JSON Backup
+          </button>
+
+          <label for="import-file-input" class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-obsidian-800 hover:bg-slate-700/80 text-slate-200 border border-slate-700/80 transition">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+            </svg>
+            Import JSON
+            <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+
+        <button id="reset-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 border border-rose-800/50 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          Reset Scorecard
+        </button>
+      </div>
+    </header>
+
+    <!-- Categorized Milestone Sections Grid -->
+    <main id="categories-container" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <!-- Dynamically rendered by JavaScript -->
+    </main>
+
+    <!-- Footer Anchor -->
+    <footer class="text-center text-xs text-slate-500 font-mono py-4 border-t border-slate-800/60">
+      Anchored in Thohoyandou &bull; Built from First Principles (2026 &rarr; 2031)
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * 5-Year Review Scorecard Application
+     * State management, localStorage persistence, JSON export/import, and interactive milestone tracking.
+     */
+    (function () {
+      const STORAGE_KEY = 'humbu_5yr_scorecard_2026_2031_v1';
+      const START_DATE = new Date('2026-11-16T00:00:00+02:00');
+      const TARGET_DATE = new Date('2031-11-16T00:00:00+02:00');
+
+      // Default baseline data directly matching the November 16, 2026 letter
+      const DEFAULT_DATA = [
+        {
+          id: 'business',
+          title: 'Business & Enterprise Milestones',
+          subtitle: 'Humbu Wandeme Trading Enterprise (Pty) Ltd',
+          accent: 'emerald',
+          icon: `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>`,
+          milestones: [
+            {
+              id: 'biz-1',
+              title: 'Division Autonomy',
+              description: 'Both the civil/structural construction arm and the digital/cybersecurity infrastructure arm operate with dedicated leads, SOPs, and consistent recurring revenue without requiring your daily micromanagement.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            },
+            {
+              id: 'biz-2',
+              title: 'Regional Footprint',
+              description: 'Delivered major public-sector and commercial projects across Vhembe District, Limpopo, and at least two cross-border SADC corridor initiatives.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            },
+            {
+              id: 'biz-3',
+              title: 'Productized IP',
+              description: 'Transitioned internal engineering tools and monitoring platforms into commercialized, client-ready SaaS or enterprise licensing products.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            }
+          ]
+        },
+        {
+          id: 'career',
+          title: 'Career & Technical Authority Milestones',
+          subtitle: 'Sovereign Systems & Cyber-Physical Leadership',
+          accent: 'cyan',
+          icon: `<svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>`,
+          milestones: [
+            {
+              id: 'car-1',
+              title: 'Critical Infrastructure Advisory',
+              description: 'Established formal cybersecurity and cyber-physical infrastructure advisory partnerships with municipalities or regional utilities.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            },
+            {
+              id: 'car-2',
+              title: 'Published Knowledge & Mentorship',
+              description: 'Published formal technical frameworks or books and trained at least 50 emerging engineers and security practitioners in Limpopo through structured workshops or cyber ranges.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            },
+            {
+              id: 'car-3',
+              title: 'Hardware & Infrastructure Independence',
+              description: 'Upgraded from constrained mobile-first prototyping to a fully redundant, hybrid sovereign infrastructure environment while keeping the lean, zero-bloat engineering ethos intact.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            }
+          ]
+        },
+        {
+          id: 'personal',
+          title: 'Personal Milestones',
+          subtitle: 'Sustainability, Discipline & Long-Term Security',
+          accent: 'teal',
+          icon: `<svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>`,
+          milestones: [
+            {
+              id: 'per-1',
+              title: 'True Unplugged Time',
+              description: 'Taken at least one full, uninterrupted multi-week vacation every year where the enterprise ran smoothly in your absence.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            },
+            {
+              id: 'per-2',
+              title: 'Health & Energy Baseline',
+              description: 'Maintained a non-negotiable physical training and sleep routine rather than running on late-night adrenaline.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            },
+            {
+              id: 'per-3',
+              title: 'Financial & Asset Security',
+              description: 'Secured long-term personal and family wealth outside of active business cash flow, with debt-free foundational assets in place.',
+              completed: false,
+              completedAt: null,
+              notes: '',
+              isCustom: false
+            }
+          ]
+        }
+      ];
+
+      // Application State
+      let scorecardData = loadState();
+      let openDrawers = new Set(); // Track which milestone note drawers are expanded
+
+      /**
+       * Load state safely from localStorage with fallback to DEFAULT_DATA
+       */
+
+      
+function normalizeEvidence(e) {
+  if (e == null) {
+    return { date: '', type: '', reference: '', status: 'pending' };
+  }
+  if (typeof e !== 'object' || Array.isArray(e)) {
+    throw new Error('Invalid evidence record');
+  }
+  const date = e.date ?? '';
+  const type = e.type ?? '';
+  const reference = e.reference ?? '';
+  const status = e.status ?? 'pending';
+  if (typeof date !== 'string' || date.length > 10 ||
+      (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) ||
+      typeof type !== 'string' ||
+      !['', 'Contract', 'Deployment', 'Report', 'Certificate', 'Other'].includes(type) ||
+      typeof reference !== 'string' || reference.length > 200 ||
+      !['pending', 'approved', 'rejected'].includes(status)) {
+    throw new Error('Invalid evidence fields');
+  }
+  return { date, type, reference, status };
+}
+
+function validateScorecardData(data) {
+        if (!Array.isArray(data) || data.length !== DEFAULT_DATA.length)
+          throw new Error('Invalid categories');
+
+        const categories = new Set();
+        const milestoneIds = new Set();
+        const result = [];
+
+        for (const cat of data) {
+          if (!cat || typeof cat !== 'object' ||
+              typeof cat.id !== 'string' ||
+              typeof cat.title !== 'string' ||
+              typeof cat.subtitle !== 'string' ||
+              !Array.isArray(cat.milestones))
+            throw new Error('Malformed category');
+
+          const base = DEFAULT_DATA.find(x => x.id === cat.id);
+          if (!base || categories.has(cat.id) ||
+              cat.title.length > 120 || cat.subtitle.length > 200 ||
+              cat.milestones.length > 100)
+            throw new Error('Invalid category');
+
+          categories.add(cat.id);
+          const baseline = new Set(base.milestones.map(x => x.id));
+          const received = new Set();
+
+          const milestones = cat.milestones.map(m => {
+            if (!m || typeof m !== 'object' ||
+                typeof m.id !== 'string' ||
+                !/^[a-zA-Z0-9_-]{1,64}$/.test(m.id) ||
+                milestoneIds.has(m.id) ||
+                typeof m.title !== 'string' || !m.title.trim() ||
+                m.title.length > 120 ||
+                typeof m.description !== 'string' ||
+                m.description.length > 1000 ||
+                typeof m.completed !== 'boolean' ||
+                !(m.completedAt === null ||
+                  (typeof m.completedAt === 'string' &&
+                   m.completedAt.length <= 80)) ||
+                typeof m.notes !== 'string' || m.notes.length > 5000 ||
+                typeof m.isCustom !== 'boolean')
+              throw new Error('Invalid milestone');
+
+            const isBase = baseline.has(m.id);
+            if (isBase && m.isCustom !== false)
+              throw new Error('Invalid built-in milestone');
+
+            if (!isBase &&
+                (!m.isCustom || !/^custom-[0-9]{1,20}$/.test(m.id)))
+              throw new Error('Invalid custom milestone');
+
+            if (isBase) received.add(m.id);
+            milestoneIds.add(m.id);
+            return { ...m, evidence: normalizeEvidence(m.evidence) };
+          });
+
+          if (received.size !== baseline.size)
+            throw new Error('Missing built-in milestone');
+
+          result.push({
+            ...cat, icon: base.icon, accent: base.accent, milestones
+          });
+        }
+
+        if (categories.size !== DEFAULT_DATA.length)
+          throw new Error('Missing category');
+
+        return result;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_DATA);
+          return validateScorecardData(JSON.parse(raw));
+        } catch (err) {
+          console.error('Saved scorecard data failed validation:', err);
+          return structuredClone(DEFAULT_DATA);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(scorecardData));
+          const syncEl = document.getElementById('sync-status');
+          if (syncEl) {
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            syncEl.innerHTML = `
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Saved at ${now}
+            `;
+          }
+        } catch (err) {
+          showToast('Storage error: Unable to save locally.', 'error');
+        }
+      }
+
+      /**
+       * Display non-intrusive toast notifications
+       */
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const borderClass = type === 'error' ? 'border-rose-500/50 text-rose-200' : 'border-emerald-500/50 text-emerald-200';
+        const dotClass = type === 'error' ? 'bg-rose-400' : 'bg-emerald-400';
+
+        toast.className = `pointer-events-auto bg-obsidian-900/95 backdrop-blur-md border ${borderClass} px-4 py-3 rounded-xl shadow-xl text-xs font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${dotClass} shrink-0"></span>
+          <span>${escapeHTML(message)}</span>
+        `;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      /**
+       * Escape HTML entities to prevent XSS from notes or custom milestone titles
+       */
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      /**
+       * Update Countdown & 5-Year Horizon Elapsed Progress
+       */
+      function updateHorizonCountdown() {
+        const now = new Date();
+        const totalDuration = TARGET_DATE.getTime() - START_DATE.getTime();
+        const elapsed = Math.max(0, now.getTime() - START_DATE.getTime());
+        const remaining = Math.max(0, TARGET_DATE.getTime() - now.getTime());
+
+        const pctElapsed = Math.min(100, Math.max(0, (elapsed / totalDuration) * 100));
+        const daysRemaining = Math.ceil(remaining / (1000 * 60 * 60 * 24));
+        const yearsLeft = Math.floor(daysRemaining / 365);
+        const remDaysAfterYears = daysRemaining % 365;
+
+        const countdownEl = document.getElementById('countdown-display');
+        const barEl = document.getElementById('time-elapsed-bar');
+        const labelEl = document.getElementById('time-elapsed-label');
+
+        if (remaining === 0) {
+          countdownEl.textContent = 'Review Day Reached';
+        } else {
+          countdownEl.textContent = `${yearsLeft}y ${remDaysAfterYears}d remaining`;
+        }
+        barEl.style.width = `${pctElapsed.toFixed(1)}%`;
+        labelEl.textContent = `${pctElapsed.toFixed(1)}% Elapsed`;
+      }
+
+      /**
+       * Recalculate and update overall & category progress bars
+       */
+      function updateProgressMetrics() {
+        let totalMilestones = 0;
+        let completedMilestones = 0;
+
+        scorecardData.forEach((cat) => {
+          const catTotal = cat.milestones.length;
+          const catDone = cat.milestones.filter((m) => m.completed).length;
+          totalMilestones += catTotal;
+          completedMilestones += catDone;
+
+          const catPct = catTotal === 0 ? 0 : Math.round((catDone / catTotal) * 100);
+          const catBar = document.getElementById(`cat-bar-${cat.id}`);
+          const catLabel = document.getElementById(`cat-label-${cat.id}`);
+          if (catBar) catBar.style.width = `${catPct}%`;
+          if (catLabel) catLabel.textContent = `${catDone}/${catTotal} (${catPct}%)`;
+        });
+
+        const overallPct = totalMilestones === 0 ? 0 : Math.round((completedMilestones / totalMilestones) * 100);
+        document.getElementById('overall-percentage').textContent = `${overallPct}%`;
+        document.getElementById('overall-count').textContent = `(${completedMilestones} / ${totalMilestones} Completed)`;
+        document.getElementById('overall-progress-bar').style.width = `${overallPct}%`;
+      }
+
+      /**
+       * Render all three category cards and their milestones
+       */
+      function renderScorecard() {
+        const container = document.getElementById('categories-container');
+        container.innerHTML = '';
+
+        scorecardData.forEach((category) => {
+          const catTotal = category.milestones.length;
+          const catDone = category.milestones.filter((m) => m.completed).length;
+          const catPct = catTotal === 0 ? 0 : Math.round((catDone / catTotal) * 100);
+
+          const accentColors = {
+            emerald: {
+              bar: 'bg-emerald-400',
+              badge: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25',
+              checkActive: 'bg-emerald-500 border-emerald-400 text-slate-950',
+              cardBorder: 'hover:border-emerald-500/40'
+            },
+            cyan: {
+              bar: 'bg-cyan-400',
+              badge: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/25',
+              checkActive: 'bg-cyan-400 border-cyan-300 text-slate-950',
+              cardBorder: 'hover:border-cyan-500/40'
+            },
+            teal: {
+              bar: 'bg-teal-400',
+              badge: 'bg-teal-500/10 text-teal-300 border-teal-500/25',
+              checkActive: 'bg-teal-400 border-teal-300 text-slate-950',
+              cardBorder: 'hover:border-teal-500/40'
+            }
+          };
+          const theme = accentColors[category.accent] || accentColors.emerald;
+
+          const section = document.createElement('section');
+          section.className = 'bg-obsidian-900/90 backdrop-blur-md border border-slate-800/90 rounded-2xl p-5 shadow-xl flex flex-col gap-4';
+
+          // Category Header + Sub-progress
+          section.innerHTML = `
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="p-2.5 rounded-xl bg-obsidian-950 border border-slate-800 shrink-0 mt-0.5">
+                  ${category.icon}
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-white leading-snug">${escapeHTML(category.title)}</h2>
+                  <p class="text-xs text-slate-400 mt-0.5">${escapeHTML(category.subtitle)}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-obsidian-950/80 border border-slate-800/80 rounded-xl p-3">
+              <div class="flex items-center justify-between text-xs font-mono mb-1.5">
+                <span class="text-slate-400">CATEGORY PROGRESS</span>
+                <span id="cat-label-${category.id}" class="text-slate-200 font-semibold">${catDone}/${catTotal} (${catPct}%)</span>
+              </div>
+              <div class="w-full bg-obsidian-800 rounded-full h-2 overflow-hidden">
+                <div id="cat-bar-${category.id}" class="${theme.bar} h-full rounded-full transition-all duration-500" style="width: ${catPct}%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-3" id="milestone-list-${category.id}"></div>
+
+            <button type="button" data-add-cat="${category.id}" class="add-milestone-trigger w-full py-2.5 px-3 rounded-xl border border-dashed border-slate-700 hover:border-slate-500 bg-obsidian-950/50 hover:bg-obsidian-850 text-xs font-medium text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              </svg>
+              Add Custom Milestone
+            </button>
+          `;
+
+          const listContainer = section.querySelector(`#milestone-list-${category.id}`);
+
+          category.milestones.forEach((m) => {
+            const isDrawerOpen = openDrawers.has(m.id);
+            const hasNotes = m.notes && m.notes.trim().length > 0;
+
+            const itemEl = document.createElement('div');
+            itemEl.className = `rounded-xl border transition-all duration-200 ${
+              m.completed
+                ? 'bg-obsidian-950/90 border-emerald-500/35 shadow-inner'
+                : `bg-obsidian-850/90 border-slate-800 ${theme.cardBorder}`
+            }`;
+
+            itemEl.innerHTML = `
+              <div class="p-3.5 sm:p-4">
+                <div class="flex items-start gap-3">
+                  <!-- Custom Accessible Checkbox Button -->
+                  <button
+                    type="button"
+                    aria-label="Toggle ${escapeHTML(m.title)}"
+                    data-toggle-cat="${category.id}"
+                    data-toggle-id="${m.id}"
+                    class="toggle-milestone-btn mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+                      m.completed
+                        ? theme.checkActive
+                        : 'bg-obsidian-950 border-slate-600 hover:border-slate-400 text-transparent'
+                    }"
+                  >
+                    <svg class="w-3.5 h-3.5 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </button>
+
+                  <!-- Milestone Content -->
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-start justify-between gap-2">
+                      <h3
+                        data-toggle-cat="${category.id}"
+                        data-toggle-id="${m.id}"
+                        class="toggle-milestone-btn cursor-pointer text-sm font-semibold leading-snug transition ${
+                          m.completed ? 'text-slate-400 line-through decoration-emerald-500/60' : 'text-white'
+                        }"
+                      >
+                        ${escapeHTML(m.title)}
+                      </h3>
+                      ${
+                        m.isCustom
+                          ? `<button type="button" data-del-cat="${category.id}" data-del-id="${m.id}" title="Delete custom milestone" class="delete-milestone-btn text-slate-500 hover:text-rose-400 p-1 rounded-lg transition shrink-0">
+                               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                               </svg>
+                             </button>`
+                          : ''
+                      }
+                    </div>
+
+                    <p class="text-xs leading-relaxed mt-1.5 ${m.completed ? 'text-slate-500' : 'text-slate-300'}">
+                      ${escapeHTML(m.description)}
+                    </p>
+
+                    <!-- Metadata & Notes Drawer Toggle -->
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        data-drawer-id="${m.id}"
+                        class="toggle-drawer-btn inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border transition ${
+                          hasNotes
+                            ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20'
+                            : 'bg-obsidian-950/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                        }"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        <span>${hasNotes ? 'Evidence Logged' : 'Review Notes / Evidence'}</span>
+                        <svg class="w-3 h-3 transform transition-transform ${isDrawerOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                      </button>
+
+                      ${
+                        m.completed && m.completedAt
+                          ? `<span class="text-[11px] font-mono text-emerald-400">✓ ${escapeHTML(m.completedAt)}</span>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Expandable Review Notes / Evidence Drawer -->
+                <div id="drawer-${m.id}" class="notes-drawer ${isDrawerOpen ? 'open' : ''}">
+                  <div class="notes-drawer-inner">
+                    <div class="pt-3 mt-3 border-t border-slate-800/80">
+                      <label for="notes-input-${m.id}" class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+                        Review Notes, Dates & Verification Evidence
+                      </label>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                        <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                          Evidence date
+                          <input type="date" class="evidence-field mt-1 w-full bg-obsidian-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-200" data-evidence-cat="${category.id}" data-evidence-id="${m.id}" data-evidence-field="date" value="${escapeHTML(m.evidence.date || '')}">
+                        </label>
+                        <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                          Evidence type
+                          <select class="evidence-field mt-1 w-full bg-obsidian-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-200" data-evidence-cat="${category.id}" data-evidence-id="${m.id}" data-evidence-field="type">
+                            <option value="" ${!m.evidence.type ? 'selected' : ''}>Select type</option>
+                            ${['Contract','Deployment','Report','Certificate','Other'].map(t => `<option value="${t}" ${m.evidence.type === t ? 'selected' : ''}>${t}</option>`).join('')}
+                          </select>
+                        </label>
+                      </div>
+                      <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-3">
+                        Project / document reference
+                        <input type="text" maxlength="200" class="evidence-field mt-1 w-full bg-obsidian-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-200" data-evidence-cat="${category.id}" data-evidence-id="${m.id}" data-evidence-field="reference" value="${escapeHTML(m.evidence.reference || '')}" placeholder="Contract number, deployment URL, report ID...">
+                      </label>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-[11px] text-slate-400">Evidence review: <strong class="uppercase ${m.evidence.status === 'approved' ? 'text-emerald-400' : m.evidence.status === 'rejected' ? 'text-red-400' : 'text-amber-400'}">${escapeHTML(m.evidence.status)}</strong></span>
+                        <div class="flex gap-2">
+                          <button type="button" class="evidence-review-btn px-3 py-1.5 rounded-lg text-[10px] font-bold bg-emerald-900/40 text-emerald-300 border border-emerald-700/60" data-evidence-action="approve" data-evidence-cat="${category.id}" data-evidence-id="${m.id}">Approve</button>
+                          <button type="button" class="evidence-review-btn px-3 py-1.5 rounded-lg text-[10px] font-bold bg-red-900/30 text-red-300 border border-red-800/60" data-evidence-action="reject" data-evidence-cat="${category.id}" data-evidence-id="${m.id}">Reject</button>
+                        </div>
+                      </div>
+                      <textarea
+                        id="notes-input-${m.id}"
+                        data-notes-cat="${category.id}"
+                        data-notes-id="${m.id}"
+                        rows="3"
+                        placeholder="Log contract milestones, deployment URLs, dates, or reflections..."
+                        class="milestone-notes-input w-full bg-obsidian-950 border border-slate-700/90 rounded-xl p-2.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition resize-y"
+                      >${escapeHTML(m.notes || '')}</textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            listContainer.appendChild(itemEl);
+          });
+
+          container.appendChild(section);
+        });
+
+        attachDynamicListeners();
+        updateProgressMetrics();
+      }
+
+      /**
+       * Attach event listeners to rendered milestone elements
+       */
+      function attachDynamicListeners() {
+        // Toggle milestone completion
+        document.querySelectorAll('.toggle-milestone-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const catId = btn.getAttribute('data-toggle-cat');
+            const mId = btn.getAttribute('data-toggle-id');
+            toggleMilestone(catId, mId);
+          });
+        });
+
+        // Toggle notes drawer
+        document.querySelectorAll('.toggle-drawer-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mId = btn.getAttribute('data-drawer-id');
+            const drawer = document.getElementById(`drawer-${mId}`);
+            if (openDrawers.has(mId)) {
+              openDrawers.delete(mId);
+              drawer.classList.remove('open');
+            } else {
+              openDrawers.add(mId);
+              drawer.classList.add('open');
+              const textarea = document.getElementById(`notes-input-${mId}`);
+              if (textarea) setTimeout(() => textarea.focus(), 150);
+            }
+            // Rotate chevron
+            const chevrons = btn.querySelectorAll('svg');
+            if (chevrons[1]) chevrons[1].classList.toggle('rotate-180');
+          });
+        });
+
+        // Live save notes on input
+        document.querySelectorAll('.milestone-notes-input').forEach((textarea) => {
+          textarea.addEventListener('input', (e) => {
+            const catId = textarea.getAttribute('data-notes-cat');
+            const mId = textarea.getAttribute('data-notes-id');
+            updateMilestoneNotes(catId, mId, e.target.value);
+          });
+        });
+
+        // Open Add Custom Milestone Modal
+        document.querySelectorAll('.add-milestone-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const catId = btn.getAttribute('data-add-cat');
+            openAddMilestoneModal(catId);
+          });
+        });
+
+        // Delete Custom Milestone
+        document.querySelectorAll('.delete-milestone-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const catId = btn.getAttribute('data-del-cat');
+            const mId = btn.getAttribute('data-del-id');
+            openConfirmModal(
+              'Delete Custom Milestone',
+              'Are you sure you want to remove this custom milestone and any logged notes?',
+              () => {
+                deleteCustomMilestone(catId, mId);
+              }
+            );
+          });
+        });
+      
+
+  document.querySelectorAll('.evidence-field').forEach((field) => {
+    field.addEventListener('change', () => {
+      updateEvidenceField(
+        field.getAttribute('data-evidence-cat'),
+        field.getAttribute('data-evidence-id'),
+        field.getAttribute('data-evidence-field'),
+        field.value
+      );
+    });
+  });
+
+  document.querySelectorAll('.evidence-review-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      reviewEvidence(
+        btn.getAttribute('data-evidence-cat'),
+        btn.getAttribute('data-evidence-id'),
+        btn.getAttribute('data-evidence-action') === 'approve' ? 'approved' : 'rejected'
+      );
+    });
+  });
+}
+
+      /**
+       * Toggle completion state of a milestone
+       */
+      function toggleMilestone(catId, mId) {
+        const category = scorecardData.find((c) => c.id === catId);
+        if (!category) return;
+        const milestone = category.milestones.find((m) => m.id === mId);
+        if (!milestone) return;
+
+      
+  if (!milestone.completed &&
+      (!milestone.evidence || milestone.evidence.status !== 'approved')) {
+    showToast('Evidence must be approved before completing this milestone.');
+    return;
+  }
+
+  milestone.completed = !milestone.completed;
+        milestone.completedAt = milestone.completed
+          ? new Date().toLocaleDateString('en-ZA', { year: 'numeric', month: 'short', day: 'numeric' })
+          : null;
+
+        saveState();
+        renderScorecard();
+
+        if (milestone.completed) {
+          showToast(`Milestone achieved: ${milestone.title}`);
+        }
+      }
+
+      /**
+       * Update notes text for a milestone without full re-render (preserves focus)
+       */
+      function updateMilestoneNotes(catId, mId, text) {
+        const category = scorecardData.find((c) => c.id === catId);
+        if (!category) return;
+        const milestone = category.milestones.find((m) => m.id === mId);
+        if (!milestone) return;
+
+        milestone.notes = text;
+  if (milestone.evidence?.status === 'approved') {
+    milestone.evidence.status = 'pending';
+  }
+        saveState();
+
+        // Update badge label subtly without disrupting typing
+        const drawerBtn = document.querySelector(`.toggle-drawer-btn[data-drawer-id="${mId}"]`);
+        if (drawerBtn) {
+          const span = drawerBtn.querySelector('span');
+          const hasNotes = text.trim().length > 0;
+          if (span) span.textContent = hasNotes ? 'Evidence Logged' : 'Review Notes / Evidence';
+          if (hasNotes) {
+            drawerBtn.className = 'toggle-drawer-btn inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border transition bg-cyan-500/10 border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20';
+          } else {
+            drawerBtn.className = 'toggle-drawer-btn inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border transition bg-obsidian-950/80 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700';
+          }
+        }
+      }
+
+      /**
+       * Delete a user-created custom milestone
+       */
+      
+function updateEvidenceField(catId, mId, field, value) {
+  const category = scorecardData.find(c => c.id === catId);
+  const milestone = category?.milestones.find(m => m.id === mId);
+  if (!milestone || !['date', 'type', 'reference'].includes(field)) return;
+
+  if (field === 'reference') value = String(value).slice(0, 200);
+  if (field === 'date' && value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
+  if (field === 'type' &&
+      !['', 'Contract', 'Deployment', 'Report', 'Certificate', 'Other'].includes(value)) return;
+
+  milestone.evidence[field] = value;
+  milestone.evidence.status = 'pending';
+  saveState();
+  renderScorecard();
+}
+
+function reviewEvidence(catId, mId, decision) {
+  const category = scorecardData.find(c => c.id === catId);
+  const milestone = category?.milestones.find(m => m.id === mId);
+  if (!milestone || !['approved', 'rejected'].includes(decision)) return;
+
+  const e = milestone.evidence;
+  if (decision === 'approved' &&
+      (!e.date || !e.type || !e.reference.trim() || !milestone.notes.trim())) {
+    showToast('Complete the evidence date, type, reference and review notes before approval.');
+    return;
+  }
+
+  e.status = decision;
+  saveState();
+  renderScorecard();
+  showToast(decision === 'approved' ? 'Evidence manually approved.' : 'Evidence rejected.');
+}
+
+function deleteCustomMilestone(catId, mId) {
+        const category = scorecardData.find(c => c.id === catId);
+        if (!category) return;
+
+        const milestone = category.milestones.find(m => m.id === mId);
+        if (!milestone || milestone.isCustom !== true) {
+          showToast('Built-in milestones cannot be deleted.', 'error');
+          return;
+        }
+
+        category.milestones = category.milestones.filter(m => m.id !== mId);
+        openDrawers.delete(mId);
+        saveState();
+        renderScorecard();
+        showToast('Custom milestone removed.');
+      }
+
+      /**
+       * Modal Management (Add Milestone & Confirmations)
+       */
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalTitle = document.getElementById('modal-title');
+      const modalDescription = document.getElementById('modal-description');
+      const modalFormFields = document.getElementById('modal-form-fields');
+      const modalConfirmBtn = document.getElementById('modal-confirm-btn');
+      const modalCancelBtn = document.getElementById('modal-cancel-btn');
+      const newTitleInput = document.getElementById('new-milestone-title');
+      const newDescInput = document.getElementById('new-milestone-desc');
+
+      let activeModalAction = null;
+
+      function closeModal() {
+        modalBackdrop.classList.add('hidden');
+        modalBackdrop.classList.remove('flex');
+        activeModalAction = null;
+        modalConfirmBtn.disabled = false;
+      }
+
+      modalCancelBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      modalConfirmBtn.addEventListener('click', () => {
+        if (typeof activeModalAction === 'function') {
+          activeModalAction();
+        }
+      });
+
+      function openConfirmModal(title, description, onConfirm) {
+        modalConfirmBtn.disabled = false;
+        modalTitle.textContent = title;
+        modalDescription.textContent = description;
+        modalFormFields.classList.add('hidden');
+        modalConfirmBtn.textContent = 'Confirm';
+        modalConfirmBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition shadow-lg shadow-rose-600/20';
+
+        activeModalAction = () => {
+          onConfirm();
+          closeModal();
+        };
+
+        modalBackdrop.classList.remove('hidden');
+        modalBackdrop.classList.add('flex');
+      }
+
+      function openAddMilestoneModal(catId) {
+        const category = scorecardData.find((c) => c.id === catId);
+        if (!category) return;
+
+        let submissionLocked = false;
+
+        modalConfirmBtn.disabled = false;
+        modalTitle.textContent = `Add Milestone • ${category.title}`;
+        modalDescription.textContent = 'Define a concrete, verifiable benchmark to track alongside your 2031 goals.';
+        modalFormFields.classList.remove('hidden');
+        newTitleInput.value = '';
+        newDescInput.value = '';
+        modalConfirmBtn.textContent = 'Add Milestone';
+        modalConfirmBtn.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition shadow-lg shadow-emerald-500/20';
+
+        activeModalAction = () => {
+          if (submissionLocked) return;
+
+          const title = newTitleInput.value.trim();
+          const desc = newDescInput.value.trim();
+
+          if (!title) {
+            showToast('Please enter a milestone title.', 'error');
+            newTitleInput.focus();
+            return;
+          }
+
+          const duplicate = category.milestones.some(
+            (m) => String(m.title || '').trim().toLowerCase() === title.toLowerCase()
+          );
+
+          if (duplicate) {
+            showToast('A milestone with this title already exists in this category.', 'error');
+            return;
+          }
+
+          submissionLocked = true;
+          modalConfirmBtn.disabled = true;
+
+          let id;
+          do {
+            id = `custom-${Date.now()}${Math.floor(Math.random() * 1000).toString().padStart(3, '0')}`;
+          } while (scorecardData.some((c) => c.milestones.some((m) => m.id === id)));
+
+          category.milestones.push({
+            id,
+            title,
+            description: desc || 'Custom strategic benchmark added to the 5-Year Review Scorecard.',
+            completed: false,
+            completedAt: null,
+            notes: '',
+            isCustom: true
+          });
+
+          saveState();
+          renderScorecard();
+          closeModal();
+          showToast('New milestone added to scorecard.');
+        };
+
+        modalBackdrop.classList.remove('hidden');
+        modalBackdrop.classList.add('flex');
+        setTimeout(() => newTitleInput.focus(), 100);
+      }
+      /**
+       * Export JSON Backup
+       */
+      document.getElementById('export-btn').addEventListener('click', () => {
+        try {
+          const exportPayload = {
+            schema: 'humbu-5yr-scorecard-v1',
+            exportedAt: new Date().toISOString(),
+            owner: 'Humbulani Mudau / Humbu Wandeme Trading Enterprise (Pty) Ltd',
+            categories: scorecardData.map(({ icon, ...rest }) => rest)
+          };
+
+          const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const dateStamp = new Date().toISOString().slice(0, 10);
+          a.href = url;
+          a.download = `Humbu-5Yr-Scorecard-Backup-${dateStamp}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('JSON backup exported successfully.');
+        } catch (err) {
+          showToast('Failed to export JSON backup.', 'error');
+        }
+      });
+
+      /**
+       * Import JSON Backup
+       */
+      document.getElementById('import-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        if (file.size > 1024 * 1024) {
+          showToast('Import file exceeds the 1 MB limit.', 'error');
+          e.target.value = '';
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const previousData = scorecardData;
+          try {
+            const parsed = JSON.parse(event.target.result);
+            const incoming = Array.isArray(parsed) ? parsed : parsed.categories;
+            scorecardData = validateScorecardData(incoming);
+            saveState();
+            renderScorecard();
+            showToast('Scorecard backup restored successfully.');
+          } catch (err) {
+            scorecardData = previousData;
+            console.error('Scorecard import rejected:', err);
+            showToast('Invalid or unsafe backup. Import aborted.', 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.onerror = () => {
+          showToast('Unable to read import file.', 'error');
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      /**
+       * Reset Scorecard to Original 2026 Baseline
+       */
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        openConfirmModal(
+          'Reset 5-Year Scorecard?',
+          'This will clear all completion checkmarks, logged evidence notes, and custom milestones, restoring the original 9 baseline goals from November 16, 2026.',
+          () => {
+            scorecardData = structuredClone(DEFAULT_DATA);
+            openDrawers.clear();
+            saveState();
+            renderScorecard();
+            showToast('Scorecard reset to November 2026 baseline.');
+          }
+        );
+      });
+
+      // Initialize Application
+      updateHorizonCountdown();
+      setInterval(updateHorizonCountdown, 60000);
+      renderScorecard();
+    })();
+  </script>
+</body>
+</html>
+```
