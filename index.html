@@ -336,24 +336,57 @@
       
 function normalizeEvidence(e) {
   if (e == null) {
-    return { date: '', type: '', reference: '', status: 'pending' };
+    return {
+      date: '', type: '', reference: '', status: 'pending',
+      reviewer: '', reviewNote: '', history: []
+    };
   }
   if (typeof e !== 'object' || Array.isArray(e)) {
     throw new Error('Invalid evidence record');
   }
+
   const date = e.date ?? '';
   const type = e.type ?? '';
   const reference = e.reference ?? '';
   const status = e.status ?? 'pending';
+  const reviewer = e.reviewer ?? '';
+  const reviewNote = e.reviewNote ?? '';
+  const history = e.history ?? [];
+
   if (typeof date !== 'string' || date.length > 10 ||
       (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) ||
       typeof type !== 'string' ||
       !['', 'Contract', 'Deployment', 'Report', 'Certificate', 'Other'].includes(type) ||
       typeof reference !== 'string' || reference.length > 200 ||
-      !['pending', 'approved', 'rejected'].includes(status)) {
+      !['pending', 'approved', 'rejected'].includes(status) ||
+      typeof reviewer !== 'string' || reviewer.length > 100 ||
+      typeof reviewNote !== 'string' || reviewNote.length > 1000 ||
+      !Array.isArray(history) || history.length > 50) {
     throw new Error('Invalid evidence fields');
   }
-  return { date, type, reference, status };
+
+  const normalizedHistory = history.map(entry => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry) ||
+        !['approved', 'rejected'].includes(entry.decision) ||
+        typeof entry.reviewer !== 'string' || entry.reviewer.length > 100 ||
+        typeof entry.note !== 'string' || entry.note.length > 1000 ||
+        typeof entry.timestamp !== 'string' ||
+        entry.timestamp.length > 40 ||
+        !Number.isFinite(Date.parse(entry.timestamp))) {
+      throw new Error('Invalid evidence history');
+    }
+    return {
+      decision: entry.decision,
+      reviewer: entry.reviewer,
+      note: entry.note,
+      timestamp: entry.timestamp
+    };
+  });
+
+  return {
+    date, type, reference, status,
+    reviewer, reviewNote, history: normalizedHistory
+  };
 }
 
 function validateScorecardData(data) {
@@ -735,6 +768,44 @@ function validateScorecardData(data) {
                           <button type="button" class="evidence-review-btn px-3 py-1.5 rounded-lg text-[10px] font-bold bg-red-900/30 text-red-300 border border-red-800/60" data-evidence-action="reject" data-evidence-cat="${category.id}" data-evidence-id="${m.id}">Reject</button>
                         </div>
                       </div>
+                      <div class="grid grid-cols-1 gap-3 mb-3">
+                        <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                          Reviewer name
+                          <input type="text" maxlength="100"
+                            class="evidence-meta-field mt-1 w-full bg-obsidian-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-200"
+                            data-evidence-cat="${category.id}" data-evidence-id="${m.id}"
+                            data-evidence-meta="reviewer"
+                            value="${escapeHTML(m.evidence.reviewer || '')}"
+                            placeholder="Name of person reviewing this evidence">
+                        </label>
+                        <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                          Review decision notes
+                          <textarea rows="2" maxlength="1000"
+                            class="evidence-meta-field mt-1 w-full bg-obsidian-950 border border-slate-700 rounded-lg p-2 text-xs text-slate-200"
+                            data-evidence-cat="${category.id}" data-evidence-id="${m.id}"
+                            data-evidence-meta="reviewNote"
+                            placeholder="Reason for approval or rejection...">${escapeHTML(m.evidence.reviewNote || '')}</textarea>
+                        </label>
+                      </div>
+                      <div class="mb-3 rounded-lg border border-slate-700/70 p-3">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                          Evidence review history
+                        </div>
+                        ${
+                          (m.evidence.history || []).length
+                            ? m.evidence.history.slice().reverse().map(entry => `
+                              <div class="border-t border-slate-700/60 py-2 text-[10px]">
+                                <div class="flex flex-wrap justify-between gap-2">
+                                  <strong class="${entry.decision === 'approved' ? 'text-emerald-400' : 'text-red-400'} uppercase">${escapeHTML(entry.decision)}</strong>
+                                  <span class="text-slate-500">${escapeHTML(new Date(entry.timestamp).toLocaleString())}</span>
+                                </div>
+                                <div class="text-slate-300 mt-1">Reviewer: ${escapeHTML(entry.reviewer)}</div>
+                                <div class="text-slate-400 mt-1 whitespace-pre-wrap">${escapeHTML(entry.note)}</div>
+                              </div>
+                            `).join('')
+                            : '<p class="text-[10px] text-slate-500">No review decisions recorded yet.</p>'
+                        }
+                      </div>
                       <textarea
                         id="notes-input-${m.id}"
                         data-notes-cat="${category.id}"
@@ -836,6 +907,17 @@ function validateScorecardData(data) {
     });
   });
 
+  document.querySelectorAll('.evidence-meta-field').forEach((field) => {
+    field.addEventListener('change', () => {
+      updateEvidenceMeta(
+        field.getAttribute('data-evidence-cat'),
+        field.getAttribute('data-evidence-id'),
+        field.getAttribute('data-evidence-meta'),
+        field.value
+      );
+    });
+  });
+
   document.querySelectorAll('.evidence-review-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       reviewEvidence(
@@ -925,22 +1007,54 @@ function updateEvidenceField(catId, mId, field, value) {
   renderScorecard();
 }
 
+function updateEvidenceMeta(catId, mId, field, value) {
+  const category = scorecardData.find(c => c.id === catId);
+  const milestone = category?.milestones.find(m => m.id === mId);
+  if (!milestone || !['reviewer', 'reviewNote'].includes(field)) return;
+
+  const limit = field === 'reviewer' ? 100 : 1000;
+  milestone.evidence[field] = String(value).slice(0, limit);
+  saveState();
+}
+
 function reviewEvidence(catId, mId, decision) {
   const category = scorecardData.find(c => c.id === catId);
   const milestone = category?.milestones.find(m => m.id === mId);
   if (!milestone || !['approved', 'rejected'].includes(decision)) return;
 
   const e = milestone.evidence;
+  const reviewer = String(e.reviewer || '').trim();
+  const note = String(e.reviewNote || '').trim();
+
+  if (!reviewer) {
+    showToast('Enter the reviewer name before recording a decision.');
+    return;
+  }
+  if (!note) {
+    showToast('Enter review decision notes before recording a decision.');
+    return;
+  }
   if (decision === 'approved' &&
       (!e.date || !e.type || !e.reference.trim() || !milestone.notes.trim())) {
     showToast('Complete the evidence date, type, reference and review notes before approval.');
     return;
   }
 
+  e.history = Array.isArray(e.history) ? e.history : [];
+  e.history.push({
+    decision,
+    reviewer,
+    note,
+    timestamp: new Date().toISOString()
+  });
+  e.history = e.history.slice(-50);
   e.status = decision;
+
   saveState();
   renderScorecard();
-  showToast(decision === 'approved' ? 'Evidence manually approved.' : 'Evidence rejected.');
+  showToast(decision === 'approved'
+    ? 'Evidence manually approved and review recorded.'
+    : 'Evidence rejected and review recorded.');
 }
 
 function deleteCustomMilestone(catId, mId) {
